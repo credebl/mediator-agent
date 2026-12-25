@@ -9,6 +9,7 @@ import type {
 } from '@credo-ts/didcomm'
 import { NOTIFICATION_WEBHOOK_URL, USE_PUSH_NOTIFICATIONS } from '../constants'
 import { DidCommPushNotificationsFcmRepository } from '../push-notifications/fcm'
+import { postNotification } from '../push-notifications/notificationAuth'
 import { MessageRecord } from './MessageRecord'
 import { MessageRepository } from './MessageRepository'
 
@@ -138,15 +139,7 @@ export class StorageServiceMessageQueue implements DidCommQueueTransportReposito
         messageType: message.messageType,
         clientCode: message.clientCode || '5b4d6bc6-362e-4f53-bdad-ee2742bc0de3',
       }
-      const requestOptions = {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(body),
-      }
-
-      const response = await fetch(NOTIFICATION_WEBHOOK_URL, requestOptions)
+      const response = await postNotification(NOTIFICATION_WEBHOOK_URL, body)
 
       if (response.ok) {
         agentContext.config.logger.info(`Notification sent successfully`)
