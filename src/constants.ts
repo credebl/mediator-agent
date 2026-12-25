@@ -27,3 +27,7 @@ export const IS_DEV = process.env.NODE_ENV === 'development'
 export const USE_PUSH_NOTIFICATIONS = process.env.USE_PUSH_NOTIFICATIONS === 'true'
 
 export const NOTIFICATION_WEBHOOK_URL = process.env.NOTIFICATION_WEBHOOK_URL || 'http://localhost:5000'
+
+// Set both to send a bearer token with notifications. CREDEBL: <platform>/v1/orgs/<orgId>/token and that org's client secret
+export const NOTIFICATION_WEBHOOK_TOKEN_URL = process.env.NOTIFICATION_WEBHOOK_TOKEN_URL
+export const NOTIFICATION_WEBHOOK_CLIENT_SECRET = process.env.NOTIFICATION_WEBHOOK_CLIENT_SECRET
